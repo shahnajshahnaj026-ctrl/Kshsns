@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProEarn // Analytics Dashboard</title>
+    <style>
+        /* Modern Reset & Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 260px;
+            background-color: #111827;
+            border-right: 1px solid #1f2937;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            background-color: #1f2937;
+            color: #3b82f6;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #3b82f6;
+        }
+
+        .stat-card.purple::before { background: #8b5cf6; }
+        .stat-card.green::before { background: #10b981; }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-trend {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+
+        /* Data Table Section */
+        .data-section {
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 1rem;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #1f2937;
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-success { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .status-pending { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #1f2937; }
+            .main-content { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">Pro<span>Earn</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">My Wallet</a></li>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Tasks & Offers</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div>
+                <h1>Welcome Back, Demo User</h1>
+                <p style="color: #9ca3af; font-size: 0.9rem; margin-top: 4px;">Here is your earning overview for today.</p>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <span style="font-weight: 500;">Premium Acct</span>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Balance</div>
+                <div class="stat-value">$1,245.80</div>
+                <div class="stat-trend trend-up">↑ +12.4% this week</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label">Today's Revenue</div>
+                <div class="stat-value">$84.50</div>
+                <div class="stat-trend trend-up">↑ +4.2% vs yesterday</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-label">Completed Tasks</div>
+                <div class="stat-value">42</div>
+                <div class="stat-trend trend-up">100% Approval Rate</div>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <div class="section-title">Recent Payouts & Activities</div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Activity / Task</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Premium Survey #402</td>
+                            <td>June 30, 2026</td>
+                            <td style="color: #10b981; font-weight: 600;">+$15.00</td>
+                            <td><span class="status-badge status-success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ad-Click Revenue Reward</td>
+                            <td>June 29, 2026</td>
+                            <td style="color: #10b981; font-weight: 600;">+$2.50</td>
+                            <td><span class="status-badge status-success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Weekly Direct Payout (PayPal)</td>
+                            <td>June 28, 2026</td>
+                            <td style="color: #ef4444; font-weight: 600;">-$120.00</td>
+                            <td><span class="status-badge status-success">Sent</span></td>
+                        </tr>
+                        <tr>
+                            <td>Affiliate Referral Bonus</td>
+                            <td>June 28, 2026</td>
+                            <td style="color: #10b981; font-weight: 600;">+$25.00</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
